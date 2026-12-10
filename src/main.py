@@ -63,14 +63,14 @@ def display_market_summary(asset, prices, show_currency=True):
     print(f"Last close: {get_last_close(prices)}", (asset['currency'] if show_currency else ''))
 
 
-def build_market_snapshot(provider, lookback, interval):
+def build_market_snapshot(provider=PROVIDER, lookback=LOOKBACK, interval=INTERVAL):
     instruments = load_instruments()
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
     if provider == "bloomberg":
-        provider_label = "Bloomberg stage"
         access_mode = "APPROVED_SAMPLE"
+        provider_label = f"Bloomberg stage {access_mode}"
         instrument_prices = get_bloomberg_rows(instrument['ticker'], "2026-09-01", "2026-09-30")
         benchmark_prices = get_bloomberg_rows(benchmark['ticker'], "2026-09-01", "2026-09-30")
     elif provider == "yahoo":
@@ -92,11 +92,14 @@ def build_market_snapshot(provider, lookback, interval):
     instrument_return = calculate_period_return(aligned_instrument)
     benchmark_return = calculate_period_return(aligned_benchmark)
 
+    lookback_label = LOOKBACK_LABEL if lookback == LOOKBACK else lookback
+    interval_label = INTERVAL_LABEL if interval == INTERVAL else interval
+
     return {
         "provider": provider_label,
         "access_mode": access_mode,
-        "lookback": lookback,
-        "interval": interval,
+        "lookback": lookback_label,
+        "interval": interval_label,
         "instrument": instrument,
         "benchmark": benchmark,
         "instrument_prices": instrument_prices,
