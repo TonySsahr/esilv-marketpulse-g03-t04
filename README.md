@@ -30,3 +30,27 @@ build_market_snapshot() (src/main.py)
    │
    ├──► src/main.py (Affichage terminal)
    └──► src/dashboard.py (Tableau de bord Dash)
+```
+
+## Installation et exécution
+
+Toutes les commandes doivent être exécutées depuis la **racine du dépôt** :
+
+```bash
+python -m pip install -r requirements.txt
+python src/main.py
+python src/dashboard.py
+```
+
+Le tableau de bord Dash est accessible sur `http://127.0.0.1:8050/` (ou via l'onglet **Ports** sur GitHub Codespaces).
+
+## Contraintes d'environnement
+
+- Python 3.x avec les dépendances directes listées dans `requirements.txt` (`yfinance`, `dash`, `plotly`).
+- Les chemins de données (`data/sample/...`) sont relatifs à la racine du dépôt.
+- En mode `APPROVED_SAMPLE`, aucune connexion à un terminal Bloomberg ni aucun identifiant n'est requis ; les données proviennent du jeu de référence approuvé.
+- Le mapping des champs Bloomberg est documenté dans `docs/BLOOMBERG_FIELD_MAPPING.md`.
+
+## Preuves (Checkpoints)
+
+Les preuves individuelles des membres de l'équipe sont stockées dans `evidence/` (notamment `evidence/checkpoint-b/<github-username>/` et `evidence/checkpoint-c/<github-username>/`), ainsi que les comptes-rendus des TDs dans `rendu/`.
