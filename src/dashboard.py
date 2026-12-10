@@ -1,13 +1,10 @@
-from dash import Dash, html
+from dash import Dash, dcc, html
+import plotly.graph_objects as go
 from main import build_market_snapshot
 
 app = Dash(__name__)
 
-snapshot = build_market_snapshot(
-    provider="yahoo",
-    lookback="1mo",
-    interval="1d",
-)
+snapshot = build_market_snapshot()
 
 provider = snapshot["provider"]
 lookback = snapshot["lookback"]
@@ -22,7 +19,6 @@ relative_performance = snapshot["relative_performance"]
 
 instrument_base_100 = snapshot["instrument_base_100"]
 benchmark_base_100 = snapshot["benchmark_base_100"]
-
 
 context = html.Div(
     [
@@ -57,11 +53,29 @@ performance = html.Div(
     ]
 )
 
+figure = go.Figure()
+for series, meta in ((instrument_base_100, instrument), (benchmark_base_100, benchmark)):
+    figure.add_trace(
+        go.Scatter(
+            x=[row["date"] for row in series],
+            y=[row["value"] for row in series],
+            mode="lines",
+            name=meta["ticker"],
+        )
+    )
+
+figure.update_layout(
+    title="Instrument vs Benchmark Base 100",
+    xaxis_title="Date",
+    yaxis_title="Base 100",
+)
+
 app.layout = html.Div(
     [
         html.H1("MarketPulse"),
         context,
         performance,
+        dcc.Graph(figure=figure),
     ]
 )
 
